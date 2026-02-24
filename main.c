@@ -48,6 +48,42 @@ void fillDiagonal(int board[9][9]){
 	}	
 }
 
+bool fillRemaining(int board[9][9],int i,int j){
+	
+	if(j>=9 && i<8){
+		i = i + 1;
+        j = 0;
+	}
+
+	if (i >= 9 && j >= 9) return true;
+
+	if(i<3){
+		if(j<3) j=3;
+	}
+
+	else if(i<6){
+		if (j == (int)(i / 3) * 3) j = j + 3;
+	}
+
+	else {
+        if (j == 6) {
+            i = i + 1;
+            j = 0;
+            if (i >= 9) return true;
+        }
+    }
+
+	for (int num = 1; num <= 9; num++) {
+        if (isSafe(board,i, j, num)) {
+            board[i][j] = num;
+            if (fillRemaining(board,i, j + 1)) return true;
+            board[i][j] = 0;
+        }
+    }
+
+	return false;
+}
+
 void printboard(int board[9][9]){
 	printf("\n");
 
@@ -65,7 +101,11 @@ int main(){
 	bool running=true;
 	
 	int board[9][9]={0};
+	printf("Phase1\n");
 	fillDiagonal(board);
+	printboard(board);
+	printf("Full Sudoku board");
+	fillRemaining(board,0,3);
 	printboard(board);
 
 	printf("Program stopped.\n");	
