@@ -84,6 +84,18 @@ bool fillRemaining(int board[9][9],int i,int j){
 	return false;
 }
 
+void removeDigits(int board[9][9],int count) {
+    while (count != 0) {
+        int cellId = rand() % (81);
+        int i = cellId / 9;
+        int j = cellId % 9;
+        if (board[i][j] != 0) {
+            board[i][j] = 0;
+            count--;
+        }
+    }
+}
+
 void printboard(int board[9][9]){
 	printf("\n");
 
@@ -104,8 +116,11 @@ int main(){
 	printf("Phase1\n");
 	fillDiagonal(board);
 	printboard(board);
-	printf("Full Sudoku board");
+	printf("Full Sudoku board\n");
 	fillRemaining(board,0,3);
+	printboard(board);
+	printf("Puzzle");
+	removeDigits(board,15);
 	printboard(board);
 
 	printf("Program stopped.\n");	
