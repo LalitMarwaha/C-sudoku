@@ -147,18 +147,29 @@ int main(){
 	bool running=true;
 	
 	int board[9][9]={0};
+	int playboard[9][9];
+
 	printf("Phase1\n");
 	fillDiagonal(board);
 	printboard(board);
 	printf("Full Sudoku board\n");
 	fillRemaining(board,0,3);
 	printboard(board);
-	printf("Puzzle");
-	removeDigits(board,15);
-	printboard(board);
 
-	char* myFile = "sudoku_puzzle.csv";
-	saveToCSV(board,myFile);
+	for (int i = 0; i < 9; i++) {
+    	for (int j = 0; j < 9; j++) {
+        	playboard[i][j] = board[i][j];
+    	}
+	}
+
+	printf("Puzzle");
+	removeDigits(playboard,15);
+	printboard(playboard);
+
+	char* puzzle = "sudoku_puzzle.csv";
+	char* solution="solution.csv";
+	saveToCSV(playboard,puzzle);
+	saveToCSV(board,solution);
 
 	printf("Program stopped.\n");	
 	return 0;
