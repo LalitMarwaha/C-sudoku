@@ -108,6 +108,40 @@ void printboard(int board[9][9]){
 
 }
 
+/*void saveToFile(int board[9][9], char* filename) {
+    FILE *f = fopen(filename, "w");
+    for (int i = 0; i < 9; i++) {
+        for (int j = 0; j < 9; j++) {
+            fprintf(f, "%d ", board[i][j]);
+        }
+        fprintf(f, "\n");
+    }
+    fclose(f);
+}*/
+
+void saveToCSV(int board[9][9], char* filename) {
+    FILE *fp = fopen(filename, "w");
+    if (fp == NULL) {
+        printf("Error: Could not open file %s for writing.\n", filename);
+        return;
+    }
+
+    for (int i = 0; i < 9; i++) {
+        for (int j = 0; j < 9; j++) {
+            
+            fprintf(fp, "%d", board[i][j]);
+
+            if (j < 8) {
+                fprintf(fp, ",");
+            }
+        }
+        
+        fprintf(fp, "\n");
+    }
+
+    fclose(fp);
+    printf("Successfully exported to %s\n", filename);
+}
 int main(){
 	srand(time(0));
 	bool running=true;
@@ -122,6 +156,9 @@ int main(){
 	printf("Puzzle");
 	removeDigits(board,15);
 	printboard(board);
+
+	char* myFile = "sudoku_puzzle.csv";
+	saveToCSV(board,myFile);
 
 	printf("Program stopped.\n");	
 	return 0;
